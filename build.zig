@@ -19,20 +19,5 @@ pub fn build(b: *std.Build) void {
         .flags = &c_flags,
     });
     libpdfcanvas.root_module.addIncludePath(b.path("include"));
-
-    const exe = b.addExecutable(.{ .name = "basic", .root_module = b.createModule(.{
-        .target = b.graph.host,
-        .optimize = optimize,
-        .link_libc = true,
-    }) });
-
-    const exe_source_files = [_][]const u8{
-        "examples/basic.c",
-    };
-    exe.root_module.addCSourceFiles(.{
-        .files = &exe_source_files,
-    });
-    exe.root_module.addIncludePath(b.path("include"));
-    exe.root_module.linkLibrary(libpdfcanvas);
-    b.installArtifact(exe); //
+    b.installArtifact(libpdfcanvas);
 }
