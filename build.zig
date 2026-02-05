@@ -2,9 +2,12 @@ const std = @import("std");
 
 pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
+
+    const is_shared = b.option(bool, "shared", "Build as a shared library") orelse false;
+
     const libpdfcanvas = b.addLibrary(.{
         .name = "pdfcanvas",
-        .linkage = .static,
+        .linkage = if (is_shared) .dynamic else .static,
         .root_module = b.createModule(.{ .target = b.graph.host, .optimize = optimize, .link_libc = true }),
     });
 

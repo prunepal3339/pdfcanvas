@@ -8,6 +8,15 @@
 * Predictable Output.
 * A small, dependency-free core.
 
+### Building the Library
+To build the library, use the following commands:
+
+```bash
+zig build #zig build -Dshared=true
+```
+
+This will generate the static library `libpdfcanvas.a` in the `zig-out/lib/` directory by default or `libpdfcanvas.so` if `-Dshared=true` flag is set to generate a shared library.
+
 ## Usage Guide
 
 ### Minimal Example
@@ -32,12 +41,3 @@ int main(void) {
     return 0;
 }
 ```
-
-### Building the Library
-To build the library, use the following commands:
-
-```bash
-zig build
-```
-
-This will generate the library `libpdfcanvas.a` in the `zig-out/lib/` directory.
