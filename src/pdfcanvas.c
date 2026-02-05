@@ -237,6 +237,9 @@ void pdfcanvas_curve_to(pdfcanvas_t* ctx,
 void pdfcanvas_close_path(pdfcanvas_t* ctx) {
     pdf_buf_printf(ctx, "h\n");
 }
+void pdfcanvas_rect(pdfcanvas_t* ctx, float x, float y, float w, float h) {
+    pdf_buf_printf(ctx, "%.3f %.3f %.3f %.3f re\n", x, y, w, h);
+}
 
 /* Paint */
 void pdfcanvas_set_stroke_rgb(pdfcanvas_t* ctx, float r,float g,float b) {
@@ -247,6 +250,22 @@ void pdfcanvas_set_fill_rgb(pdfcanvas_t* ctx, float r,float g,float b) {
 }
 void pdfcanvas_set_line_width(pdfcanvas_t* ctx, float w) {
     pdf_buf_printf(ctx, "%.3f w\n", w);
+}
+
+/* Line properties */
+void pdfcanvas_set_line_cap(pdfcanvas_t* ctx, pdfcanvas_linecap_t cap) {
+    pdf_buf_printf(ctx, "%d J\n", cap);
+}
+void pdfcanvas_set_line_join(pdfcanvas_t* ctx, pdfcanvas_linejoin_t join) {
+    pdf_buf_printf(ctx, "%d j\n", join);
+}
+void pdfcanvas_set_miter_limit(pdfcanvas_t* ctx, float limit) {
+    pdf_buf_printf(ctx, "%.3f M\n", limit);
+}
+
+/* Raw PDF commands */
+void pdfcanvas_emit_raw(pdfcanvas_t* ctx, const char* raw) {
+    pdf_buf_printf(ctx, "%s\n", raw);
 }
 
 void pdfcanvas_stroke(pdfcanvas_t* ctx) { pdf_buf_printf(ctx, "S\n"); }

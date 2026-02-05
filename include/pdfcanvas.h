@@ -36,6 +36,8 @@ void pdfcanvas_curve_to(pdfcanvas_t* ctx,
                          float x3, float y3);
 void pdfcanvas_close_path(pdfcanvas_t* ctx);
 
+void pdfcanvas_rect(pdfcanvas_t* ctx, float x, float y, float w, float h);
+
 /* Paint */
 void pdfcanvas_set_stroke_rgb(pdfcanvas_t* ctx, float r, float g, float b);
 void pdfcanvas_set_fill_rgb(pdfcanvas_t* ctx, float r, float g, float b);
@@ -44,6 +46,24 @@ void pdfcanvas_set_line_width(pdfcanvas_t* ctx, float w);
 void pdfcanvas_stroke(pdfcanvas_t* ctx);
 void pdfcanvas_fill(pdfcanvas_t* ctx);
 void pdfcanvas_fill_stroke(pdfcanvas_t* ctx);
+
+/* styles */
+typedef enum {
+    PDFCANVAS_LINECAP_BUTT = 0,
+    PDFCANVAS_LINECAP_ROUND = 1,
+    PDFCANVAS_LINECAP_SQUARE = 2
+} pdfcanvas_linecap_t;
+typedef enum {
+    PDFCANVAS_LINEJOIN_MITER = 0,
+    PDFCANVAS_LINEJOIN_ROUND = 1,
+    PDFCANVAS_LINEJOIN_BEVEL = 2
+} pdfcanvas_linejoin_t;
+
+void pdfcanvas_set_line_cap(pdfcanvas_t* ctx, pdfcanvas_linecap_t cap);
+void pdfcanvas_set_line_join(pdfcanvas_t* ctx, pdfcanvas_linejoin_t join);
+void pdfcanvas_set_miter_limit(pdfcanvas_t* ctx, float limit);
+
+void pdfcanvas_emit_raw(pdfcanvas_t* ctx, const char* raw);
 
 #ifdef __cplusplus
 }
