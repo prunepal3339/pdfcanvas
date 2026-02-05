@@ -1,5 +1,5 @@
 ## PDF Canvas
-> A minimal PDF drawing engine written in C, giving your explicit control over dependencies.
+> A minimal PDF drawing engine written in C, giving you explicit control over dependencies.
 
 `pdfcanvas` is a low-level PDF generation library that treats PDF as what it really is: a self-describing object database + stack based graphics virtual machine.
 
@@ -7,3 +7,37 @@
 * Direct access to PDF's graphics and content stream model.
 * Predictable Output.
 * A small, dependency-free core.
+
+## Usage Guide
+
+### Minimal Example
+To create a simple PDF file with a red line:
+
+```c
+#include "pdfcanvas.h"
+
+int main(void) {
+    pdfcanvas_t* pdf = pdfcanvas_create("out.pdf");
+    pdfcanvas_begin_page(pdf, 600, 400);
+
+    pdfcanvas_set_stroke_rgb(pdf, 1, 0, 0);
+    pdfcanvas_set_line_width(pdf, 3);
+
+    pdfcanvas_move_to(pdf, 50, 50);
+    pdfcanvas_line_to(pdf, 300, 300);
+    pdfcanvas_stroke(pdf);
+
+    pdfcanvas_end_page(pdf);
+    pdfcanvas_destroy(pdf);
+    return 0;
+}
+```
+
+### Building the Library
+To build the library, use the following commands:
+
+```bash
+zig build
+```
+
+This will generate the library `libpdfcanvas.a` in the `zig-out/lib/` directory.
