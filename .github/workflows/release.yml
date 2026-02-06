@@ -41,12 +41,18 @@ jobs:
     release:
       needs: build
       runs-on: ubuntu-latest
+      permissions:
+        contents: write
       steps:
         - name: Download artifacts
           uses: actions/download-artifact@v4
         - name: Create Github Release
           uses: softprops/action-gh-release@v2
           with:
+            tag_name: ${{ github.ref_name }}
+            name: Release ${{ github.ref_name }}
             files: |
               **/pdfcanvas.h
               **/libpdfcanvas.*
+          env:
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
