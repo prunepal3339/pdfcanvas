@@ -117,8 +117,18 @@ void pdf_write_xref_and_trailer(struct pdfcanvas* ctx) {
 
 pdfcanvas_t* pdfcanvas_create(const char* path) {
     struct pdfcanvas* ctx = calloc(1, sizeof(*ctx));
+
+    if(ctx == NULL){
+        fprintf(stderr, "Failed to create pdf context.\n");
+        exit(-1);
+    }
     ctx->out = fopen(path, "wb");
     ctx->next_obj = 1;
+
+    if (ctx->out == NULL) {
+        fprintf(stderr, "Failed to open file: %s\n", path);
+        exit(-1);
+    }
 
     fprintf(ctx->out, "%%PDF-1.7\n");
 

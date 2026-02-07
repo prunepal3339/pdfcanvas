@@ -23,4 +23,12 @@ pub fn build(b: *std.Build) void {
     });
     libpdfcanvas.root_module.addIncludePath(b.path("include"));
     b.installArtifact(libpdfcanvas);
+
+    const snapshot_tests = b.addTest(.{ .root_module = b.createModule(.{ .link_libc = true, .optimize = optimize, .target = b.graph.host, .root_source_file = b.path("tests/snapshot/test.zig") }) });
+    snapshot_tests.root_module.addIncludePath(b.path("include"));
+    snapshot_tests.root_module.linkLibrary(libpdfcanvas);
+
+    const run_snapshot_tests = b.addRunArtifact(snapshot_tests);
+    const test_step = b.step("test-snapshot", "Run snapshot tests");
+    test_step.dependOn(&run_snapshot_tests.step);
 }
