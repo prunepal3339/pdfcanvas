@@ -1,0 +1,49 @@
+typedef struct pdfcanvas pdfcanvas_t;
+
+pdfcanvas_t* pdfcanvas_create(const char* path);
+void pdfcanvas_destroy(pdfcanvas_t* ctx);
+
+void pdfcanvas_begin_page(pdfcanvas_t* ctx, float width, float height);
+void pdfcanvas_end_page(pdfcanvas_t* ctx);
+
+void pdfcanvas_save(pdfcanvas_t* ctx);
+void pdfcanvas_restore(pdfcanvas_t* ctx);
+
+void pdfcanvas_translate(pdfcanvas_t* ctx, float tx, float ty);
+void pdfcanvas_scale(pdfcanvas_t* ctx, float sx, float sy);
+void pdfcanvas_rotate(pdfcanvas_t* ctx, float radians);
+
+void pdfcanvas_begin_path(pdfcanvas_t* ctx);
+void pdfcanvas_close_path(pdfcanvas_t* ctx);
+
+void pdfcanvas_move_to(pdfcanvas_t* ctx, float x, float y);
+void pdfcanvas_line_to(pdfcanvas_t* ctx, float x, float y);
+void pdfcanvas_curve_to(pdfcanvas_t* ctx, float x1, float y1, float x2, float y2, float x3, float y3);
+
+void pdfcanvas_rect(pdfcanvas_t* ctx, float x, float y, float w, float h);
+
+void pdfcanvas_set_stroke_rgb(pdfcanvas_t* ctx, float r, float g, float b);
+void pdfcanvas_set_fill_rgb(pdfcanvas_t* ctx, float r, float g, float b);
+void pdfcanvas_set_line_width(pdfcanvas_t* ctx, float w);
+
+void pdfcanvas_stroke(pdfcanvas_t* ctx);
+void pdfcanvas_fill(pdfcanvas_t* ctx);
+void pdfcanvas_fill_stroke(pdfcanvas_t* ctx);
+
+typedef enum {
+    PDFCANVAS_LINECAP_BUTT = 0,
+    PDFCANVAS_LINECAP_ROUND = 1,
+    PDFCANVAS_LINECAP_SQUARE = 2
+} pdfcanvas_linecap_t;
+typedef enum {
+    PDFCANVAS_LINEJOIN_MITER = 0,
+    PDFCANVAS_LINEJOIN_ROUND = 1,
+    PDFCANVAS_LINEJOIN_BEVEL = 2
+} pdfcanvas_linejoin_t;
+
+void pdfcanvas_set_line_cap(pdfcanvas_t* ctx, pdfcanvas_linecap_t cap);
+void pdfcanvas_set_line_join(pdfcanvas_t* ctx, pdfcanvas_linejoin_t join);
+void pdfcanvas_set_miter_limit(pdfcanvas_t* ctx, float limit);
+
+void pdfcanvas_emit_raw(pdfcanvas_t* ctx, const char* raw);
+
