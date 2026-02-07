@@ -8,14 +8,32 @@
 * Predictable Output.
 * A small, dependency-free core.
 
+## Prerequisites
+
+- Zig (master or >= 0.16.0-dev)
+
+Zig is used as the primary C compiler toolchain, build system, and test runner.
+
+Building this project with other toolchains (e.g. gcc/clang) is possible; however, since the test suite is written in Zig, running the tests requires Zig.
+
+
 ### Building the Library
+
 To build the library, use the following commands:
 
 ```bash
-zig build #zig build -Dshared=true
+zig build
 ```
 
 This will generate the static library `libpdfcanvas.a` in the `zig-out/lib/` directory by default or `libpdfcanvas.so` if `-Dshared=true` flag is set to generate a shared library.
+
+### Testing the library
+Currently the library only supports snapshot testing via Zig:
+```bash
+zig build test-snapshot
+```
+**NOTE**: Use `--summary` flag to control information displayed on test run. For example `--summary all`.
+
 
 ## Usage Guide
 
