@@ -8,6 +8,18 @@ extern "C" {
 #endif
 
 typedef struct pdfcanvas pdfcanvas_t;
+typedef struct pdf_text_state pdf_text_state_t;
+
+struct pdf_text_state{
+    int in_text_object;
+    char current_font[32];
+    float font_size;
+
+    float text_x;
+    float text_y;
+
+    float leading;
+};
 
 /* Lifecycle */
 pdfcanvas_t* pdfcanvas_create(const char* path);
@@ -64,6 +76,23 @@ void pdfcanvas_set_line_join(pdfcanvas_t* ctx, pdfcanvas_linejoin_t join);
 void pdfcanvas_set_miter_limit(pdfcanvas_t* ctx, float limit);
 
 void pdfcanvas_emit_raw(pdfcanvas_t* ctx, const char* raw);
+
+
+/* Text Rendering Support */
+
+int pdfcanvas_set_font(pdfcanvas_t* ctx, const char* font_name);
+
+void pdfcanvas_begin_text(pdfcanvas_t* ctx);
+void pdfcanvas_end_text(pdfcanvas_t* ctx);
+
+void pdfcanvas_text_set_font_size(pdfcanvas_t* ctx, float size);
+void pdfcanvas_text_set_position(pdfcanvas_t* ctx, float x, float y);
+void pdfcanvas_text_set_leading(pdfcanvas_t* ctx, float leading);
+void pdfcanvas_text_new_line(pdfcanvas_t* ctx);
+
+void pdfcanvas_show_text(pdfcanvas_t* ctx, const char* text);
+
+void pdfcanvas_draw_text(pdfcanvas_t* ctx, const char* text, float x, float y);
 
 #ifdef __cplusplus
 }

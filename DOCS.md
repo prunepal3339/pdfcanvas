@@ -128,3 +128,64 @@ This document provides a detailed overview of the `pdfcanvas` API, including its
 - **Purpose**: Emits raw PDF commands directly to the content stream.
 - **Parameters**: 
   - `raw`: Raw PDF command string.
+
+## Font Selection
+### `int pdfcanvas_set_font(pdfcanvas_t* ctx, const char* font_name);`
+- **Purpose:** Registers and selects a PDF Base 14 font.
+- **Parameters**:
+  - `font_name`: Name of the Base 14 font to register or select.
+- **Returns**:
+  - 0: on success.
+  - -1: on failure: Unsupported font or font registration limit reached.
+
+
+## Text Object Management
+
+### `void pdfcanvas_begin_text(pdfcanvas_t* ctx);`
+
+- **Purpose**: Begins a PDF text object, enabling text-related PDF operators. Does nothing if a text object is already active.
+
+### `void pdfcanvas_end_text(pdfcanvas_t* ctx);`
+
+- **Purpose**: Ends the current PDF text object. Does nothing if no text object is active.
+
+## Text State
+
+### `void pdfcanvas_text_set_font_size(pdfcanvas_t* ctx, float size);`
+
+- **Purpose**: Sets the font size for subsequent text rendering operations.
+- **Parameters**:
+  - `size`: Font size in PDF user-space units.
+
+### `void pdfcanvas_text_set_position(pdfcanvas_t* ctx, float x, float y);`
+
+- **Purpose**: Moves the current text position by the specified horizontal and vertical offsets relative to the current text line matrix.
+- **Parameters**:
+  - `x`: Horizontal displacement.
+  - `y`: Vertical displacement.
+
+### `void pdfcanvas_text_set_leading(pdfcanvas_t* ctx, float leading);`
+
+- **Purpose**: Sets the vertical distance between successive text lines. This value is used by `pdfcanvas_text_new_line()`.
+- **Parameters**:
+  - `leading`: Text leading value in PDF user-space units.
+
+### `void pdfcanvas_text_new_line(pdfcanvas_t* ctx);`
+
+- **Purpose**: Moves the text position to the beginning of the next text line using the current leading value.
+
+## Text Rendering
+
+### `void pdfcanvas_show_text(pdfcanvas_t* ctx, const char* text);`
+
+- **Purpose**: Renders a string at the current text position using the active font and font size. Special PDF string characters are escaped before being written to the content stream.
+- **Parameters**:
+  - `text`: Null-terminated string to render.
+
+### `void pdfcanvas_draw_text(pdfcanvas_t* ctx, const char* text, float x, float y);`
+
+- **Purpose**: Convenience function that begins a text object, positions the text, renders the provided string, and ends the text object.
+- **Parameters**:
+  - `text`: Null-terminated string to render.
+  - `x`: Horizontal text displacement.
+  - `y`: Vertical text displacement.
