@@ -58,7 +58,7 @@ static void pdf_write_xref_and_trailer(struct pdfcanvas* ctx);
 
 static void pdf_buf_printf(struct pdfcanvas* ctx, const char* fmt, ...);
 
-static char* escape_pdf_string(const char*);
+static char* pdf_escape_string(const char*);
 
 /* ---------------- Internal helpers ---------------- */
 
@@ -122,6 +122,42 @@ static void pdf_write_xref_and_trailer(struct pdfcanvas* ctx) {
         ctx->xref_len + 1,
         ctx->catalog_obj,
         xref_pos);
+}
+
+
+static int pdf_is_base14_font(const char* font_name) {
+    static const char* base14_fonts[] = {
+        /* Courier */
+        "Courier",
+        "Courier-Bold",
+        "Courier-Oblique",
+        "Courier-BoldOblique",
+
+        /* Helvetica */
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-Oblique",
+        "Helvetica-BoldOblique",
+
+        /* Times */
+        "Times-Roman",
+        "Times-Bold",
+        "Times-Italic",
+        "Times-BoldItalic",
+
+        /* Symbol and Dingbats */
+        "Symbol",
+        "ZapfDingbats"
+    };
+    if (!font_name) return 0;
+
+    const size_t count = sizeof(base14_fonts) / sizeof(base14_fonts[0]);
+
+    for (size_t i = 0; i < count; i++) {
+        if (strcmp(font_name, base14_fonts[i]) == 0) return 1;
+    }
+
+    return 0;
 }
 
 /* ---------------- Public API ---------------- */
@@ -330,6 +366,8 @@ int pdfcanvas_set_font(pdfcanvas_t* ctx, const char* font_name) {
             return 0;
         }
     }
+    if (!pdf_is_base14_font(font_name)) return -1;
+    if (ctx->font_count >= 16) return -1;
     //register new font.
     int id = ctx->font_count++;
     snprintf(ctx->fonts[id].alias, sizeof(ctx->fonts[id].alias), "F%d", id + 1);
@@ -410,7 +448,7 @@ void pdfcanvas_draw_text(pdfcanvas_t* ctx, const char* text, float x, float y) {
 /**
 Escape string characters that matches with PDF operators like (, ), \ and escape sequences.
 */
-static char* escape_pdf_string(const char* str) {
+static char* pdf_escape_string(const char* str) {
     if (!str) return NULL;
 
     size_t len = strlen(str);
