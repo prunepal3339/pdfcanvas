@@ -312,9 +312,46 @@ void pdfcanvas_stroke(pdfcanvas_t* ctx) { pdf_buf_printf(ctx, "S\n"); }
 void pdfcanvas_fill(pdfcanvas_t* ctx) { pdf_buf_printf(ctx, "f\n"); }
 void pdfcanvas_fill_stroke(pdfcanvas_t* ctx) { pdf_buf_printf(ctx, "B\n"); }
 
+static int pdf_is_base14_font(const char* font_name) {
+    static const char* base14_fonts[] = {
+        /* Courier */
+        "Courier",
+        "Courier-Bold",
+        "Courier-Oblique",
+        "Courier-BoldOblique",
+
+        /* Helvetica */
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-Oblique",
+        "Helvetica-BoldOblique",
+
+        /* Times */
+        "Times-Roman",
+        "Times-Bold",
+        "Times-Italic",
+        "Times-BoldItalic",
+
+        /* Symbol and Dingbats */
+        "Symbol",
+        "ZapfDingbats"
+    };
+    if (!font_name)
+        return 0;
+
+    const size_t count =
+        sizeof(base14_fonts) / sizeof(base14_fonts[0]);
+
+    for (size_t i = 0; i < count; i++) {
+        if (strcmp(font_name, base14_fonts[i]) == 0)
+            return 1;
+    }
+
+    return 0;
+}
 
 /**
-Stores the font name and, 
+Stores the font name and,
 Creates an alias (eg; F1, F2 etc) foreach font name registered inside pdfcanvas context.
 struct {
     char name[32]; //Font name: (eg;)  Helvetica
@@ -330,13 +367,19 @@ int pdfcanvas_set_font(pdfcanvas_t* ctx, const char* font_name) {
             return 0;
         }
     }
+    if (!pdf_is_base14_font(font_name))
+        return -1;
+
+    if (ctx->font_count >= 16)
+        return -1;
+
     //register new font.
     int id = ctx->font_count++;
     snprintf(ctx->fonts[id].alias, sizeof(ctx->fonts[id].alias), "F%d", id + 1);
     strcpy(ctx->fonts[id].name, font_name);
 
     strcpy(ctx->text.current_font, ctx->fonts[id].alias);
-    
+
     return 0;
 }
 
@@ -353,7 +396,7 @@ void pdfcanvas_begin_text(pdfcanvas_t* ctx) {
 
 /**
 End text marker.
-Updates the text state machine 
+Updates the text state machine
  - to indicate end of text rendering context.
 */
 void pdfcanvas_end_text(pdfcanvas_t* ctx) {
